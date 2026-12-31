@@ -1,0 +1,12 @@
+.build/
+build/
+.swiftpm/
+*.db
+*.db-wal
+*.db-shm
+web/node_modules/
+web/dist/
+web/shots/out/
+web/.src/
+Sources/BurnProfile/Generated.swift
+.context/

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!-- Apple's icon grid: an 824 px rounded tile centred on 1024. App/Burn.icns is drawn from this file. -->
+<rect x="100" y="100" width="824" height="824" rx="185" fill="#F1E6D0"/>
+<g transform="translate(100 100) scale(.8046875)">
+<path fill="#E4571E" d="M475 914C321 877 249 693 390 526C488 410 544 297 524 130C675 276 764 534 706 730C664 869 568 938 475 914Z"/>
+<path fill="#F1E6D0" d="M474 584H574Q582 584 582 592V806Q582 814 574 814H474Q466 814 466 806V592Q466 584 474 584Z"/>
+</g>
+</svg>

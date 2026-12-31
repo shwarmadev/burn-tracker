@@ -1,0 +1,6 @@
+{
+  "infoPlist": "../App/Info.plist",
+  "bundleIdentifier": "dev.burn.app",
+  "controlIdentifier": "dev.burn.control",
+  "loggerSubsystem": "dev.burn"
+}

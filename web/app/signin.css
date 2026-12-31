@@ -1,0 +1,83 @@
+.burn-signin body { background: transparent }
+.login {
+  --card: #fff;
+  border: 1px solid var(--edge); border-radius: 14px; background: var(--bg); overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  .login { --card: #30302f }
+}
+.login header { min-height: 51px; border-bottom: 1px solid var(--rule); padding: 10px 16px; gap: 10px }
+.login h1 { font-size: 17px; letter-spacing: -.34px; font-weight: 600 }
+.login button {
+  display: inline-flex; width: auto; flex: none; gap: 6px; align-items: center; justify-content: center;
+  background: var(--card); border: 1px solid var(--edge); border-radius: 8px; padding: 5px 11px;
+  min-height: 30px; font-weight: 480; line-height: 1.28; box-shadow: 0 1px 2px #0001;
+}
+.login button:hover { border-color: var(--o) }
+.login kbd { font: 11px ui-monospace,Menlo,monospace; color: var(--m) }
+.login .primary,.login.partial .paste,.login:has(input:focus) .paste {
+  background: linear-gradient(#ffffff09,#00000004),#bb4905; color: white; border-color: #6e270330;
+  font-weight: 570; box-shadow: inset 0 1px #ffffff26,0 1px 2px #0001;
+}
+.login .content { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; min-height: 272px }
+.login .email { font-size: 16px; letter-spacing: -.15px }
+.login .meta { margin-top: 2px; color: var(--s); gap: 5px; font-size: 12px }
+.login .meta b { color: var(--t) }
+.login .step { display: flex; align-items: flex-start; gap: 10px }
+.login .num {
+  width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--edge); background: var(--card);
+  display: grid; place-items: center; font-weight: 590; font-size: 12px; flex: none;
+}
+.login .grow { flex: 1; min-width: 0 }
+.login h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.17px }
+.login .step p { color: var(--s); margin: 3px 0 10px }
+.login .qr { border-radius: 7px; box-shadow: 0 0 0 1px var(--rule); image-rendering: pixelated; background: white; padding: 5px }
+.login input {
+  width: 100%; display: block; margin: 8px 0 0; background: var(--card); color: var(--t);
+  border: 1px solid color-mix(in srgb,var(--t) 43%,transparent); border-radius: 8px;
+  padding: 7px 10px; min-height: 36px; caret-color: var(--o); font: 13px ui-monospace,Menlo,monospace;
+}
+.login input::placeholder { color: var(--m); opacity: 1 }
+.login input:focus { outline: 0; border-color: var(--o); box-shadow: 0 0 0 2px color-mix(in srgb,var(--o) 25%,transparent) }
+.login input:focus::placeholder,.login.partial input::placeholder { font-family: -apple-system,BlinkMacSystemFont,system-ui,sans-serif }
+.login #help,.login .transfer + p { font-size: 12px; margin: 5px 0 0 }
+.login .field { position: relative }
+.login .field svg { position: absolute; top: 10px; right: 10px; color: var(--red) }
+.login.partial input { border-color: var(--red); padding-right: 34px; box-shadow: none }
+.login.partial #help { color: var(--red); font-weight: 510 }
+.login footer { min-height: 54px; justify-content: space-between; background: var(--panel); border-top: 1px solid var(--rule); padding: 11px 20px }
+.login .success { display: flex; align-items: center; flex-direction: column; justify-content: center; gap: 5px; flex: 1; text-align: center }
+.login .success svg { color: var(--green); margin-bottom: 5px }
+.login .success h3 { font-size: 18px; letter-spacing: -.34px }
+.login .success h3,.login .success [role=alert] { overflow-wrap: anywhere; text-wrap: balance }
+.login .success .email,.login .next .email { font-size: 14px }
+.login .next,.login .transfer { background: var(--panel); border: 1px solid var(--rule); padding: 11px 14px; border-radius: 10px }
+.login .next small { display: block; margin-bottom: 5px; font-weight: 510 }
+.login .transfer { margin-top: 8px; padding: 9px 12px }
+.login .transfer code { font: 620 23px ui-monospace,Menlo,monospace; letter-spacing: 1.2px }
+.login [role=alert] { color: var(--red); margin-bottom: 10px }
+
+.progress { position: relative; width: 78px; height: 4px; border-radius: 4px; overflow: hidden; background: var(--bar); margin-bottom: 9px }
+.progress i:first-child { display: block; width: 42%; height: 100%; background: var(--s); border-radius: inherit }
+.progress.checking { display: flex; height: 16px; width: auto; background: none; gap: 5px; align-items: center }
+.progress.checking i { width: 7px; height: 7px; background: var(--s); border-radius: 50% }
+.approval::before, .progress.browser::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--green); border-radius: 50%; margin-right: 6px }
+.progress.browser { background: none; height: 14px }
+.progress.browser::before { margin: 0; width: 11px; height: 11px }
+.progress.browser i { display: none }
+@keyframes verify { 0%, 65%, 100% { transform: translateY(2px); opacity: .4 } 32% { transform: translateY(-2px) } }
+@keyframes approval { from { transform: scale(.7); opacity: .5 } to { transform: scale(1); opacity: 1 } }
+@keyframes checked { from { transform: scale(.72); opacity: 0 } 65% { transform: scale(1.05) } }
+@keyframes correct { 30% { transform: translateX(-3px) } 60% { transform: translateX(2px) } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-hidden]) {
+    & .progress.starting i { animation: pass 1s ease-in-out infinite }
+    & .progress.checking i { animation: verify 1150ms ease-in-out infinite }
+    & .progress.checking i:nth-child(2) { animation-delay: 130ms }
+    & .progress.checking i:nth-child(3) { animation-delay: 260ms }
+    & .approval::before, & .progress.browser::before { animation: approval 820ms ease-in-out infinite alternate }
+    & .done .success svg { animation: checked 350ms var(--ease) }
+    & .partial .field { animation: correct 220ms ease-out }
+    & .login #help[role=alert] { animation: reveal 180ms ease-out }
+  }
+}

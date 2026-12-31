@@ -1,0 +1,349 @@
+:root {
+  color-scheme: light dark;
+  --t: #201f1d; --s: #54534f; --m: #696761; --o: #ae4100; --green: #147552; --amber: #895712; --red: #b22536;
+  --rail: #b0aea9; --bg: #fcfcfb; --panel: #f4f4f2; --rule: #211e191d; --edge: #211e1937;
+  --bar: #deddd9; --menu: #fcfcfb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --t: #f6f5f2; --s: #cccbc7; --m: #aeadab; --o: #ffa257; --green: #5ad4a0; --amber: #e9b55a; --red: #ff706f;
+    --rail: #73726e;
+    --bg: #161615; --panel: #212120; --rule: #fffdf317; --edge: #fffdf32e;
+    --bar: #474745; --menu: #282725;
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--t); font: 13px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased }
+button { font: inherit; color: inherit; text-align: left; border: 0; border-radius: 5px; padding: 0; width: 100%; background: transparent; cursor: pointer }
+button:hover { background: var(--rule) }
+:focus-visible { outline: 2px solid var(--o); outline-offset: 1px }
+h1,h2,p { margin: 0 }
+svg { display: block; flex: none }
+.row { display: flex; gap: 7px; align-items: center }
+.push { margin-left: auto }
+b,strong { font-weight: 600 }
+small { font-size: 12px; color: var(--m) }
+.pace { font-weight: 580 }
+/* Words are plain, green or red. The dial has two colours more. */
+.dial { color: var(--m) }
+.ideal, .afloat { color: var(--green) }
+.over, .wayOver, .out { color: var(--red) }
+.dial.medium { color: var(--amber) }
+.dial.over { color: var(--o) }
+
+/* Native Open and Quit sit below the measured web content. */
+.burn-compact body { width: 360px; overflow: hidden; background: var(--menu) }
+.popover { padding: 7px }
+.unit { display: grid; grid-template-columns: 1fr 82px 62px 92px; height: 31px; align-items: center; white-space: nowrap; padding: 0 8px }
+.unit > :not(:first-child) { justify-self: end }
+.unit .row { font-weight: 530 }
+.unit > :last-child { font-size: 12px; font-weight: 540 }
+.unit:not(.labels) > :last-child:not([class]) { color: var(--s); font-weight: 400 }
+.labels.unit > * { font-size: 11px; font-weight: 510 }
+.labels { color: var(--m); height: 21px }
+.alerts { border-top: 1px solid var(--edge); margin: 6px 4px 0; padding-top: 5px }
+.issue { min-height: 29px; gap: 8px; padding: 0 3px; font-weight: 490 }
+.issue > svg:first-child { color: var(--t) }
+.issue > svg:last-child { color: var(--m); margin-left: -6px }
+.issue .diamond { color: var(--red) }
+.issue small { color: var(--s); white-space: nowrap }
+.notice, .popover .reopen { padding: 6px 8px; color: var(--s) }
+
+.email { font-weight: 500; overflow-wrap: anywhere }
+.email span { color: var(--m); font-weight: 400 }
+
+.window {
+  --pad: clamp(20px, 2.222vw, 38px);
+  --rule: #dfded9; --edge: #211e192a; --panel: #f3f2ef; --stop: #e91d30;
+  --copy: clamp(12px,min(1vw,1.73vh),16px); --lead: clamp(14px,min(1.2vw,2vh),20px);
+  height: 100vh; overflow: clip; display: flex; flex-direction: column; line-height: 1.25;
+  background: var(--bg); color: var(--t); font-size: clamp(12px, .93vw, 15px);
+}
+@media (prefers-color-scheme: dark) {
+  .window {
+    --rule: #373733; --edge: #ffffff26; --bg: #181817; --panel: #232321; --bar: #484844;
+    --t: #f6f5f1; --s: #cfcec9; --m: #aaa9a2; --green: #74d8ac; --o: #ffa261; --red: #ff706f; --stop: #ff393f;
+  }
+}
+/* Each company's own colour, as in the menu bar (MenuMarks.swift). */
+.claude { --brand: #d97757 }
+.codex { --brand: #fff }
+.antigravity { --brand: #4285f4 }
+@media (prefers-color-scheme: light) {
+  .claude { --brand: #b64f2c }
+  .codex { --brand: #161613 }
+  .antigravity { --brand: #3367d6 }
+}
+.mark { color: var(--brand) }
+.window h1 { font-size: 1.04em; font-weight: 610; letter-spacing: -.02em; white-space: nowrap }
+.window h2 { font-weight: 610; letter-spacing: -.035em }
+.window small { font-size: max(11.5px, .94em) }
+.top, .status, .help header { padding: 0 var(--pad); color: var(--s); border-bottom: 1px solid var(--rule) }
+/* The window's title bar: the traffic lights sit in the space on the left (PageShell.swift). */
+.top, .help header { flex: none; height: 40px; padding-left: 84px; background: var(--panel); font-size: clamp(12px,.89vw,14px); white-space: nowrap; user-select: none; cursor: default }
+.top h1, .identity h2, .window b:not([class]) { color: var(--t) }
+.top time { color: var(--m) }
+.toolbar {
+  flex: none; height: clamp(44px,6.75vh,58px); padding: 0 var(--pad); border-bottom: 1px solid var(--rule);
+  gap: 14px; font-size: 16px; font-weight: 600; letter-spacing: -.025em; white-space: nowrap;
+}
+.toolbar > span { font-size: 13px; font-weight: 400; color: var(--m); letter-spacing: 0; gap: 9px }
+.toolbar > span + span { margin-left: 15px }
+.toolbar > .out { color: var(--red); font-weight: 590 }
+.toolbar > .paid { color: var(--t) }
+.swatch { width: 12px; height: 14px; background: var(--stop) }
+.paid .swatch { background: repeating-linear-gradient(120deg,transparent 0 3px,var(--m) 3px 4.5px),var(--panel) }
+.band { background: color-mix(in srgb,var(--green) 17%,transparent); height: 12px; width: 25px; position: relative }
+.band::after { position: absolute; content: ""; width: 100%; top: 5px; border-top: 2px dotted var(--green) }
+.tools { gap: 28px; font-size: 13.4px; font-weight: 500; letter-spacing: 0; color: var(--s) }
+.tools button { width: auto; gap: 9px }
+.tools button:first-child { width: 76px }
+.tools button:nth-child(2) { width: 93px }
+.tools button:last-child { width: 64px }
+.tools button:hover { color: var(--t); background: transparent }
+.tools kbd {
+  font: 500 12px/19px -apple-system,system-ui,sans-serif; text-align: center; min-width: 22px;
+  border: 1px solid var(--edge); border-radius: 5px; background: var(--panel);
+}
+.status { gap: 18px; padding-block: 5px; font-size: max(11.5px,.95em) }
+.status span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+
+.stack { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); padding: 0 var(--pad) }
+.stack article, .window > article[inert] {
+  display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr) minmax(0,2fr); align-items: center;
+}
+.stack article + article { border-top: 1px solid var(--rule) }
+.details {
+  --title: clamp(20px,min(1.65vw,2.9vh),29px); --label: clamp(12px,1vw,17px);
+  --major: clamp(42px,min(3.85vw,6.6vh),74px); --minor: clamp(17px,min(1.4vw,2.33vh),26px);
+  --gap: clamp(4px,.68vh,9px); --space: clamp(12px,2.4vh,34px);
+  min-width: 0; padding-right: clamp(24px,3vw,60px); color: var(--s);
+}
+.identity .row { gap: 9px }
+.identity h2 { font-size: var(--title); line-height: 1.16 }
+.identity .mark { width: var(--title); height: var(--title) }
+.identity strong { display: block; margin: var(--gap) 0 var(--space); font-size: var(--lead); font-weight: 590; letter-spacing: -.018em; color: var(--t); white-space: nowrap }
+.window .identity small { font-size: .9em; font-weight: 420; letter-spacing: -.01em; color: var(--s) }
+.window .fast { color: var(--red) }
+/* One height for both, so the name above holds still when they swap. */
+.rates, .money { height: clamp(109px,15vh,196px) }
+/* The last hour leads, beside the rate that is just right. The longer averages sit under a rule. */
+.rates { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7%; align-content: space-between; align-items: baseline }
+.stat { min-width: 0; font-size: var(--label); font-weight: 480; line-height: 1.2; color: var(--t); white-space: nowrap }
+.stat b { display: block; margin-top: var(--gap); font-size: var(--major); font-weight: 620; letter-spacing: -.055em; line-height: 1.06 }
+/* Stands on the text's baseline, so the two top numbers share one whatever their sizes. */
+.stat:nth-child(-n+2) b::before { content: ""; display: inline-block; height: calc(.9 * var(--major)) }
+.stat .words { font-size: calc(.61 * var(--major)) }
+.stat b > span:not(.roll) { margin-left: .22em; font-size: .42em; font-weight: 480; letter-spacing: -.02em }
+.stat small { margin-left: .5em; color: var(--s) }
+.stat:nth-child(2) > *, .window .available b { color: var(--green) }
+.stat:nth-child(2) b { font-size: calc(.68 * var(--major)); font-weight: 520; letter-spacing: -.04em }
+.stat:nth-child(n+3) { display: flex; align-items: baseline; justify-content: space-between; padding-top: clamp(8px,1.5vh,19px); border-top: 1px solid var(--rule) }
+.stat:nth-child(n+3) > span { color: var(--s) }
+.stat:nth-child(n+3) b { margin: 0; font-size: var(--minor); font-weight: 560; letter-spacing: -.035em }
+.stat:nth-child(n+3) b > span:not(.roll) { font-size: max(11.5px,.55em) }
+.window .missing { color: var(--m) }
+.money { display: flex; flex-direction: column; justify-content: space-between; font-size: clamp(12px,.98vw,17px) }
+.amount { margin: 3px 0 0; gap: .4em }
+.amount b { font-size: 1.2em; letter-spacing: -.025em }
+.credits { gap: .45em; font-size: .98em }
+.credits .push { text-align: right }
+.accounts { position: relative }
+.accounts > button { gap: .4em; white-space: nowrap; min-height: 22px }
+.accounts > button b { overflow: hidden; text-overflow: ellipsis; font-weight: 500 }
+.accounts > button svg:last-child { margin-left: auto; transform: scaleY(1) rotate(90deg) }
+.accounts > button[aria-expanded=true] svg:last-child { transform: scaleY(-1) rotate(90deg) }
+.list {
+  position: absolute; z-index: 1; left: 0; bottom: calc(100% + 4px); width: min(540px,90vw);
+  max-height: 54vh; overflow: auto; background: var(--panel); color: var(--t);
+  padding: 0 16px; border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 8px 32px #0004;
+}
+article:not(:last-child) .list, article:only-child .list { max-height: 40vh }
+article:first-child .list { bottom: auto; top: calc(100% + 4px) }
+.list h2 { font-size: 15px; padding: 13px 0 }
+.acct { display: grid; grid-template-columns: minmax(0,1fr) 64px 156px 62px; align-items: center; gap: 9px; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 13px }
+.acct small { display: block }
+.acct > span { color: var(--s) }
+.acct button, .help .primary { background: #b94602; color: white; text-align: center; padding: 4px 0; font-weight: 550 }
+.acct button:hover, .help .primary:hover { background: #a53e02 }
+.entry { padding: 12px 0; border-top: 1px solid var(--edge); color: var(--s); font-size: 13px }
+.entry small { white-space: nowrap }
+article > section { display: grid; grid-template-rows: minmax(0,1fr); height: 84%; min-width: 0; color: var(--s); white-space: nowrap }
+/* Lengths and starts stand above the bars, over the chart's own edge. */
+article > .room:has(.callouts) { height: 91%; padding-top: clamp(38px,5.3vh,62px) }
+article > .room:has(.cost) { padding-top: clamp(54px,7.4vh,82px) }
+.blank { grid-row: 1 / -1; display: grid; place-content: center; font-size: 1.04em }
+.learn { font-weight: 500 }
+.learn i { display: flex; align-items: center; gap: 2px; height: 14px }
+.learn u { width: 3px; height: 6px; border-radius: 2px; background: currentColor }
+.learn u:nth-child(2) { height: 12px }
+.learn u:nth-child(3) { height: 9px }
+.learn u:nth-child(4) { height: 5px }
+/* The slot takes the row and the chart fills the slot. As the row's own item, WebKit before 26.6 makes it as tall as the
+   whole section. */
+.slot { position: relative; min-height: 0 }
+.graph { position: absolute; inset: 0; width: 100%; height: 100%; font-size: 12px; cursor: crosshair }
+.graph text { fill: var(--m) }
+.graph .now { font-weight: 600; fill: var(--t) }
+.graph .afloat { font-weight: 590; fill: var(--green) }
+.graph .zone { fill: var(--green); fill-opacity: .17 }
+.room .graph { overflow: visible }
+.graph .callouts { pointer-events: none }
+.graph .callouts text { text-anchor: middle; font-size: var(--copy); fill: var(--t) }
+.graph .callouts .length { font-size: var(--lead); font-weight: 620; letter-spacing: -.02em; transform: translateY(calc(-1.3 * var(--copy))) }
+.graph .callouts path { fill: none; stroke: var(--m); stroke-width: 1.4 }
+.graph .callouts .cost { transform: translateY(calc(-1.3 * (var(--copy) + var(--lead)))) }
+.graph .callouts.short .length { transform: none }
+.graph .callouts.short .cost { transform: translateY(calc(-1.3 * var(--lead))) }
+.graph .callouts .out .length { fill: var(--red) }
+.graph .callouts .out path { stroke: var(--stop) }
+.graph .end-label { font-weight: 500; font-size: 13px }
+.graph .end-label .now { font-size: 14px; letter-spacing: -.015em }
+.graph .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 6; stroke-linejoin: round }
+.graph circle { fill: var(--brand); stroke: var(--bg); stroke-width: 1.6 }
+.graph .open { fill: var(--bg); stroke: var(--brand) }
+.graph polyline { fill: none; stroke: var(--brand); stroke-width: 2.1; stroke-linejoin: round; stroke-linecap: round }
+.graph polygon { fill: var(--brand); fill-opacity: .07 }
+.graph .ahead { stroke-dasharray: 6 4; stroke-linecap: butt }
+.graph .best { stroke: var(--green); stroke-width: 1.9; stroke-dasharray: 1 5; stroke-linecap: round }
+@media (max-width: 1200px) {
+  .toolbar > span + span { margin-left: 3px }
+  .toolbar > :is(.out,.paid) { font-size: 12px }
+  .tools { gap: 17px }
+}
+@media (max-height: 850px) {
+  .details { --label: clamp(12px,1vw,14px); --gap: 4px; --space: 13px }
+}
+@media (max-height: 770px) {
+  .money { font-size: 12px }
+  .amount { margin: 1px 0 }
+  .credits { line-height: 1.1 }
+}
+
+/* Quick guide and FAQ */
+.top button, .help button { width: auto; padding: 7px 10px; border-radius: 6px; font-weight: 550; white-space: nowrap }
+.top button, .help header button { color: var(--t) }
+.window.help { overflow: auto; line-height: 1.42; font-size: 15px; font-variant-numeric: normal }
+.help header { padding-right: 20px; font-size: 14px }
+.help header strong { letter-spacing: -.02em; color: var(--t) }
+.help :is(h1,h2,strong,b) { font-weight: 620 }
+.help h1 { line-height: 1.2; outline: none }
+.help p { color: var(--s); text-wrap: pretty }
+.sheet { flex: 1; display: grid; place-items: center; padding: 26px 0 }
+.book { width: 655px }
+.book > .row:first-child { min-height: 36px; font-weight: 550; color: var(--m); font-variant-numeric: tabular-nums }
+.book button.push { color: var(--s) }
+.book kbd { font: inherit; letter-spacing: .01em; color: var(--t) }
+.book h1 { font-size: 37px; margin: 12px 0; letter-spacing: -.042em }
+.book p { font-size: 20px; line-height: 1.45 }
+.book p + p { margin-top: 14px }
+.book .note { font-size: 18px; line-height: 1.5 }
+.illustration {
+  margin: 23px 0 19px; border-block: 1px solid var(--rule); min-height: 171px; display: flex; align-items: center;
+}
+.examples {
+  flex: 1; display: grid; grid-template-columns: repeat(3,1fr); text-align: center; font-size: 16px; font-weight: 500;
+}
+.examples > div { padding: 6px 0 }
+.examples > div + div { border-left: 1px solid var(--rule) }
+.examples .row { justify-content: center; gap: 6px; margin-bottom: 12px }
+.examples b {
+  display: block; font-size: 28px; line-height: 1.05; letter-spacing: -.04em; margin-bottom: 6px;
+}
+/* The menu bar's own white words on their backgrounds (MenuNumbers.swift). */
+.look {
+  color: white; font-size: 27px; font-weight: 700; line-height: 1.36; letter-spacing: -.025em;
+  padding: 0 .26em; border-radius: .36em; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.look.green { background: #0a8f45 }
+.look.red { background: #e0162b }
+.look.grey { background: #5f5f64 }
+.switching { width: 100%; font-size: 18px }
+.switching .row { font-size: 16px; color: var(--m); margin-bottom: 14px }
+.example { display: grid; grid-template-columns: 150px 1fr 80px 100px; gap: 12px; align-items: center }
+.example + .example { margin-top: 18px }
+.example span { height: 9px; background: var(--bar); border-radius: 2px; overflow: hidden }
+.example i { display: block; height: 100%; min-width: 5px; background: currentColor }
+.example b { text-align: right; font-size: 17px }
+.book nav { padding-top: 19px; border-top: 1px solid var(--rule); margin-top: 23px; font-size: 17px; gap: 10px }
+.book nav button:first-child {
+  margin-right: auto; margin-left: -5px; padding-inline: 6px;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--m);
+}
+.book .primary { padding: 9px 19px; min-width: 88px; font-weight: 620 }
+.faq { flex: 1; margin: 0 auto; width: min(100%,1240px); display: flex; flex-direction: column; padding: 22px 38px 24px }
+.faq h1 { font-size: 30px; margin-bottom: 17px; letter-spacing: -.035em }
+.questions { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; flex: 1; align-content: space-between }
+.questions article { border-top: 1px solid var(--rule); padding: 9px 0 4px }
+.questions h2 { font-size: 18.5px; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 5px }
+.questions p { font-size: 16px; line-height: 1.4 }
+
+/* Motion never participates in sizing the native hosts. */
+main { position: relative; --ease: cubic-bezier(.2,.75,.25,1) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.roll { display: inline-block; position: relative; vertical-align: bottom; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums }
+.roll > span { display: block }
+.roll [aria-hidden] { position: absolute; left: 0; top: 0 }
+.graph:focus, .list:focus { outline: none }
+/* Around the chart's row, not the chart: WebKit cuts a drawing off at its own rounded corners, and callouts stand over it. */
+section:has(> .slot > .graph:focus-visible) { outline: 1px solid var(--edge); outline-offset: 3px; border-radius: 6px }
+.graph .guide { pointer-events: none; font-size: 12.5px }
+.acct:hover { background-color: var(--rule) }
+:is(.accounts > button, .popover button):active { background: var(--edge) }
+/* Text must hold still, so the list fades and slides a little but never scales. */
+.list { --from: translateY(4px) }
+article:first-child .list { --from: translateY(-4px) }
+.list[inert] { pointer-events: none; opacity: 0; transform: var(--from) }
+.skeleton i { display: block; height: .8em; background: var(--bar); border-radius: 4px; width: 65% }
+.skeleton .identity i { width: 35%; height: 1.25em; margin-bottom: 12px }
+.skeleton .stat i { width: 60% }
+.skeleton .stat i:nth-child(2) { height: 1.55em; width: 72%; margin-top: .7em }
+.skeleton .stat:nth-child(n+3) i { width: 42% }
+.skeleton .unit i { width: 75% }
+.skeleton > * { opacity: .75 }
+.popover:has(> .sr) { min-height: 80px }
+.top { position: relative; overflow: hidden }
+[data-refreshing] :is(.top,.popover)::after {
+  content: ""; position: absolute; bottom: 0; left: 0; width: 40%; height: 2px; background: var(--green); border-radius: 2px;
+}
+@keyframes prepare { from { opacity: .45 } to { opacity: 1 } }
+@keyframes pass { from { transform: translateX(-105%) } to { transform: translateX(255%) } }
+@keyframes sample { 0%, 65%, 100% { transform: scaleY(.62); opacity: .56 } 30% { transform: scaleY(1.12); opacity: 1 } }
+@keyframes arrive { from { opacity: .28; transform: translateY(4px) } }
+@keyframes reveal { from { opacity: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms }
+  :root:not([data-hidden]) {
+    & .skeleton > * { animation: prepare 1050ms ease-in-out infinite alternate }
+    & .skeleton > :nth-child(2) { animation-delay: -280ms }
+    & .skeleton > :nth-child(3) { animation-delay: -560ms }
+    & .learn u { animation: sample 3.6s ease-in-out 2 }
+    & .learn u:nth-child(2) { animation-delay: -3.25s }
+    & .learn u:nth-child(3) { animation-delay: -2.9s }
+    & .learn u:nth-child(4) { animation-delay: -2.55s }
+    &[data-refreshing] :is(.top,.popover)::after { animation: pass 1050ms ease-in-out infinite }
+    & button, & .acct, & .login input {
+      transition: background-color 120ms, border-color 120ms, transform 145ms var(--ease), color 120ms;
+    }
+    /* Only small buttons shrink when pressed. On a full-width row the text would visibly slide. */
+    & :is(.acct, .login, .help) button:active:not(:disabled) { transform: scale(.975); transition-duration: 65ms }
+    & .accounts > button svg:last-child { transition: transform 200ms var(--ease) }
+    & .list { transition: opacity 120ms ease-out, transform 160ms var(--ease) }
+    & .list[inert] { transition-duration: 100ms }
+    & .guide { transition: opacity 105ms ease-out }
+  }
+  :root {
+    & .stack:not(.skeleton) article, & .popover > :not(.skeleton, [inert]), & .status,
+    & .login :is(.success,.step,.next), & .alerts > *, & .book, & .faq { animation: arrive 235ms var(--ease) backwards }
+    & time, & .identity strong, & .status span, & .unit > :last-child,
+    & .login button span, & .login footer > * {
+      animation: reveal 180ms ease-out backwards;
+    }
+    @starting-style {
+      & .list { opacity: 0; transform: var(--from) }
+      & .guide { opacity: 0 !important }
+    }
+  }
+}
+
+:root[data-hidden] *, :root[data-hidden] *::before, :root[data-hidden] *::after { animation-play-state: paused !important; transition: none !important }
