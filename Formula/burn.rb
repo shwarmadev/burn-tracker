@@ -3,8 +3,8 @@
 class Burn < Formula
   desc "Gets the most work out of your Claude and Codex plans, and never runs out"
   homepage "https://github.com/shwarmadev/burn-tracker"
-  url "https://github.com/shwarmadev/burn-tracker/archive/refs/tags/v0.0.0.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  url "https://github.com/shwarmadev/burn-tracker/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "3cf4a4469d6cac4233f623eb1ee51ba1fffaf4224084a1b367abfce9bf8ce4ce"
   license "MIT"
 
   depends_on "node" => :build
