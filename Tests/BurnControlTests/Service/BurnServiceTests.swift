@@ -617,7 +617,7 @@ struct BurnServiceTests {
         let harness = Harness(config: usageOnly)
         let service = await harness.service()
         let running = Task { try? await service.run() }
-        await harness.until { harness.shown(.claude) != nil }
+        await harness.until { harness.accounts.count("poll claude") == 1 && harness.accounts.count("poll codex") == 1 }
         await service.trigger(.claude)
         harness.clock.advance(60)
         await harness.until { harness.accounts.count("poll claude") == 2 }

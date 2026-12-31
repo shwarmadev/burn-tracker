@@ -58,7 +58,13 @@ private struct Invented {
                         paid: plan.spent.map { Paid($0, currency: "AUD", usdPerUnit: 0.65) }, limit: plan.limit,
                         needsTopUp: plan.needsTopUp, refusal: nil, credits: plan.credits, plan: "US$\(plan.price)")
             }
-            builder.take(Poll(at: at, readings: readings, active: plans[activeIndex].id), now: at)
+            let poll = Poll(at: at, readings: readings, active: plans[activeIndex].id)
+            guard !last else { builder.take(poll, now: at); continue }
+            // The days before come back as a restart reads them from the store, far quicker than polling them again.
+            let stored = PollRows(poll, tool: tool, now: at)
+            stored.spend.forEach { builder.take($0) }
+            stored.samples.forEach { builder.take($0) }
+            stored.quota.forEach { builder.take($0) }
         }
         // Each plan did the work alone in turn, so each one's price, and so its size, is known.
         let top = hourStart(now)

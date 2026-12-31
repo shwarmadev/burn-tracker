@@ -3,6 +3,7 @@
 @testable import BurnCore
 import BurnLogic
 import Foundation
+import Testing
 @testable import BurnControl
 
 let serviceStart = Date(timeIntervalSince1970: 1_800_000_000)
@@ -313,14 +314,19 @@ struct Harness {
         ((try? String(contentsOf: paths.serviceLog, encoding: .utf8)) ?? "").split(separator: "\n").map(String.init)
     }
 
-    /// Lets the service's tasks run until `done` holds, for a few seconds at most.
-    func until(isolation: isolated (any Actor)? = #isolation, _ done: () -> Bool) async {
-        for _ in 0..<2_000 where !done() { try? await Task.sleep(for: .milliseconds(2)) }
+    /// Lets the service's tasks run until `done` holds. Giving up is a failure, never a slow pass.
+    func until(isolation: isolated (any Actor)? = #isolation, at place: SourceLocation = #_sourceLocation,
+               _ done: () -> Bool) async {
+        for _ in 0..<2_000 {
+            if done() { return }
+            try? await Task.sleep(for: .milliseconds(2))
+        }
+        Issue.record("what this waits for never came", sourceLocation: place)
     }
 
     /// The same, moving the clock on by `seconds` each time the serve loop sleeps.
-    func until(every seconds: Double, _ done: () -> Bool) async {
-        await until {
+    func until(every seconds: Double, at place: SourceLocation = #_sourceLocation, _ done: () -> Bool) async {
+        await until(at: place) {
             if done() { return true }
             if clock.isAwaitedWithinASecond { clock.advance(seconds) }
             return false

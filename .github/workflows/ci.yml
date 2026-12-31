@@ -23,8 +23,10 @@ jobs:
   # the real home folder, are opt-in by env var and skip here.
   swift:
     runs-on: macos-26
-    # A cold build is ~30 s and the tests ~20 s: anything near these limits is a hang.
+    # Anything near these limits is a hang.
     timeout-minutes: 15
+    env:
+      HEAVY: SimulatorTests|AnyStateTests|SetupTests/aKillAnywhere
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # The cache key carries the compiler, so a new Xcode on the image never reuses old modules.
@@ -40,9 +42,13 @@ jobs:
           restore-keys: swift-${{ steps.toolchain.outputs.key }}-
       - name: build
         run: swift build
+      # Apart, as the runner has three cores: these compute without a pause, and would starve the tests that wait.
       - name: test
         timeout-minutes: 5
-        run: swift test
+        run: swift test --skip "$HEAVY"
+      - name: heavy tests
+        timeout-minutes: 5
+        run: swift test --filter "$HEAVY"
   # The latest release, installed as INSTALL.md says, on a Mac that has never had Burn.
   install:
     if: github.event_name == 'push'
