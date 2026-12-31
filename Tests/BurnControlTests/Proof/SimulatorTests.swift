@@ -124,7 +124,8 @@ struct SimulatorTests {
         settings["BURN_STORY"].map(story.testDescription.contains) ?? true
     }
 
-    @Test(arguments: chosen, seeds)
+    /// One story at a time: together they would hold every shared thread of a small Mac, and tests that wait would fail.
+    @Test(.serialized, arguments: chosen, seeds)
     func burnsWellAndBreaksNoRule(_ story: Story, seed: UInt64) async throws {
         let (world, hindsight) = try await Simulation(story: story, days: Self.days ?? 1, seed: seed).run()
         #expect(world.faults.isEmpty, "\(world.faults.count): \(world.faults.prefix(6).joined(separator: "; "))")

@@ -30,7 +30,7 @@ func killed(_ scenario: Scenario, at k: Int) throws -> (home: Home, changes: Int
     }
 
     /// Killed at each change, then the recovery killed at each of its own: one whole build or none, as recorded.
-    @Test(arguments: Scenario.allCases) func aKillAnywhereIsPutRightByTheNextRun(scenario: Scenario) throws {
+    @Test(.serialized, arguments: Scenario.allCases) func aKillAnywhereIsPutRightByTheNextRun(scenario: Scenario) throws {
         let total = try killed(scenario, at: .max).changes
         #expect(total > 6)
         let allowed: [String?] = switch scenario { case .first: [nil, "b"]; case .upgrade: ["a", "b"]; default: ["a"] }
