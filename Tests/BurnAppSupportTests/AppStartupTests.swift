@@ -20,14 +20,15 @@ struct AppStartupTests {
         #expect(activations == 1)
     }
 
-    @Test func newLaunchWaitsForExitingOwner() async throws {
+    @Test func newLaunchWaitsForExitingOwner() throws {
         let scratch = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: scratch) }
         let lock = scratch.appending(path: "menu-app.lock")
         let exitingCopy = try ApplicationLock.acquire(at: lock)
-        // Off the main actor: acquire blocks it, as it blocks the launch.
-        let exiting = Task.detached {
-            try await Task.sleep(for: .milliseconds(50))
+        // On its own thread: acquire blocks the main actor, as it blocks the launch, and other tests can hold the shared
+        // threads.
+        Thread.detachNewThread {
+            usleep(50_000)
             exitingCopy.release()
         }
         let replacement = MenuAppStartup()
@@ -35,7 +36,6 @@ struct AppStartupTests {
             Issue.record("The old app exited before the deadline")
         }
         #expect(acquired)
-        try await exiting.value
     }
 
     /// An app whose only menu item starts hidden can be quit by SwiftUI before the item is shown.
