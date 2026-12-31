@@ -317,11 +317,8 @@ struct Harness {
     /// Lets the service's tasks run until `done` holds. Giving up is a failure, never a slow pass.
     func until(isolation: isolated (any Actor)? = #isolation, at place: SourceLocation = #_sourceLocation,
                _ done: () -> Bool) async {
-        for _ in 0..<2_000 {
-            if done() { return }
-            try? await Task.sleep(for: .milliseconds(2))
-        }
-        Issue.record("what this waits for never came", sourceLocation: place)
+        for _ in 0..<2_000 where !done() { try? await Task.sleep(for: .milliseconds(2)) }
+        #expect(done(), "what this waits for never came", sourceLocation: place)
     }
 
     /// The same, moving the clock on by `seconds` each time the serve loop sleeps.
