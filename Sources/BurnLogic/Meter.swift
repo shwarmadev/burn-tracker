@@ -1,6 +1,8 @@
 /// Turns one meter's readings into points used (rule 2). A dip can't look like work: only a rise above the last high
 /// counts, until a refill is confirmed.
 public struct Meter: Sendable {
+    /// How many points one of the provider's servers may be behind another. Any fall is a dip or a refill when they agree.
+    private let spread: Double
     private var high: Double?
     /// When the window ended, as the high was read. Any clock, in hours.
     private var ends: Double?
@@ -13,7 +15,7 @@ public struct Meter: Sendable {
     /// The high before a refill in place, until the meter moves again: a jump straight back means it never refilled.
     private var before: Double?
 
-    public init() {}
+    public init(spread: Double = 0) { self.spread = spread }
 
     /// Percent used since the last reading. `now` is on the clock of `ends`. Nil for one reading of the week before the one
     /// last read: another computer's clock is behind, and it says nothing. Two in a row, and that week never ended.
@@ -33,24 +35,24 @@ public struct Meter: Sendable {
                     isBack = true
                     return nil
                 }
-                leave((high, ends), for: used, newEnds)
+                leave((high, ends), for: isFall(used, from: known.high) ? used : max(used, known.high), newEnds)
                 return max(0, used - known.high)
             }
             // A new week, so all of it was used since. An end moved before it came, with the meter no lower, is the same one.
-            if newEnds > ends, used < high || now >= ends {
+            if newEnds > ends, isFall(used, from: high) || now >= ends {
                 leave((high, ends), for: used, newEnds)
                 return used
             }
         }
         isBack = false
-        if used == high {
+        if used > high {
+            let base = before.flatMap { hasReturned(used, to: $0, from: high) ? $0 : nil } ?? high
+            start(max(used, base), newEnds)
+            return max(0, used - base)
+        }
+        if low.map({ hasReturned(used, to: high, from: $0) }) ?? !isFall(used, from: high) {
             (ends, low) = (newEnds ?? ends, nil)
             return 0
-        }
-        if used > high {
-            let base = before.map { used >= $0 ? $0 : high } ?? high
-            start(used, newEnds)
-            return used - base
         }
         guard let low else {
             low = used
@@ -59,6 +61,14 @@ public struct Meter: Sendable {
         start(used, newEnds)
         before = high
         return max(0, used - low)
+    }
+
+    /// Lower than a server that is behind would say. One that has seen any use never says none.
+    private func isFall(_ used: Double, from high: Double) -> Bool { used < high && (used == 0 || high - used > spread) }
+
+    /// As high as before a low reading, or on a server that is behind and nearer that than the low.
+    private func hasReturned(_ used: Double, to high: Double, from low: Double) -> Bool {
+        high - used <= spread && high - used < used - low
     }
 
     private mutating func start(_ used: Double, _ newEnds: Double?) {

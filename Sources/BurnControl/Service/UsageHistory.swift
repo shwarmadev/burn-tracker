@@ -48,8 +48,11 @@ struct UsageHistory: Sendable {
     /// One meter's readings, each turned into the stretch since the one before by the same rule; none for a reading
     /// no newer than the last, or one its meter makes nothing of.
     struct Track: Sendable {
-        private var meter = Meter()
+        private var meter: Meter
         private(set) var last: (at: Date, used: Double)?
+
+        /// Google's servers disagree by up to a point about one week, each for minutes at a time.
+        init(_ tool: Tool) { meter = Meter(spread: tool == .antigravity ? 2 : 0) }
 
         mutating func read(_ used: Double, ends: Date?, at: Date) -> Stretch? {
             if let last, at <= last.at { return nil }
@@ -260,7 +263,7 @@ struct UsageHistory: Sendable {
     private mutating func record(_ id: String, at: Date, week: Double, ends: Date?, plan: String?) {
         name(id, plan)
         let before = weeks[id]?.last?.used
-        guard let stretch = weeks[id, default: Track()].read(week, ends: ends, at: at) else { return }
+        guard let stretch = weeks[id, default: Track(tool)].read(week, ends: ends, at: at) else { return }
         watched[id, default: WatchedTime()].read(at: at, isUnbroken: stretch.isRead)
         // A week nobody has used begins at each reading of it, which says nothing about the time before.
         let start = ends.map { $0 - 7 * 86_400 }, begins = before == 0 && week == 0 ? start.flatMap { $0 < at - Self.gap ? $0 : nil } : start

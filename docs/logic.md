@@ -31,6 +31,9 @@ week all it shows. One reading of the week just left says nothing: another compu
 that week never ended, so it carries on from its high. A week begins with its first use, so until the last one is over, one
 at 0 with all its time left is not yet another. After a gap in readings, such as sleep, it counts from the first reading back and says so. The
 last day and week do count what rose in the gap, such as work on another Mac, spread evenly over it.
+- Google's servers disagree by up to a point about one Antigravity week, each for minutes at a time. So there a fall of two
+  points or less is no refill unless nothing is left used, and work read from a server that is behind counts once another
+  shows it.
 - With other computers set up, the readings of all of them count, each once, so all work out the same numbers.
 - Paid use made before Burn has learned what a point is worth (rule 6) can't be counted, so the pace says it is unknown
   instead of leaving that work out.
