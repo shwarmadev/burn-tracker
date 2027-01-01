@@ -4,8 +4,8 @@ import Testing
 @Suite("Rule 2: pace now")
 struct PaceNowTests {
     /// Each reading's percent, when its week ends and, from 0, the hour it was read.
-    private func used(_ readings: [(Double, Double)], at hours: [Double]? = nil) -> [Double?] {
-        var meter = Meter()
+    private func used(_ readings: [(Double, Double)], at hours: [Double]? = nil, spread: Double = 0) -> [Double?] {
+        var meter = Meter(spread: spread)
         return zip(readings, hours ?? readings.map { _ in 0 }).map { meter.read($0.0, ends: $0.1, at: $1) }
     }
 
@@ -77,6 +77,47 @@ struct PaceNowTests {
 
     @Test func aRefillThatJumpsStraightBackNeverHappened() {
         #expect(used([(90, 50), (0, 50), (0, 50), (91, 50)]) == [0, 0, 0, 1])
+    }
+
+    /// Google's servers disagree by about a point, and two computers name the same figure to different decimals.
+    @Test func serversThatDisagreeAreNoUse() {
+        let long = [40.97466516494751, 40.00758576393127], short = [40.974665, 40.007586]
+        for (here, there) in [(long, short), (short, long)] {
+            let (high, low) = (here[0], here[1])
+            let readings = [high, low, there[1], there[0], there[1], low, high, there[0], low, low, there[1], high]
+            #expect(used(readings.map { ($0, 50) }, spread: 2).allSatisfy { $0! < 1e-5 }, "\(readings)")
+        }
+    }
+
+    /// Work read from the server that is behind shows once the other is read again, and only once.
+    @Test func workOnAServerThatIsBehindCountsOnce() {
+        #expect(used([(12, 50), (11, 50), (11.25, 50), (11.5, 50), (12.5, 50), (11.5, 50), (11.5, 50), (12.5, 50)], spread: 2)
+            == [0, 0, 0, 0, 0.5, 0, 0, 0])
+        #expect(used([(12, 50), (11, 50), (11, 50), (14, 50)], spread: 2) == [0, 0, 0, 2])
+    }
+
+    /// With servers that disagree, nothing used is a refill from any height, unless the meter goes back to where it was.
+    @Test func aRefillCountsWhenServersDisagree() {
+        #expect(used([(90, 50), (0, 50), (4, 50), (7, 50)], spread: 2) == [0, 0, 4, 3])
+        #expect(used([(3, 50), (0, 50), (1, 50), (2, 50), (3, 50)], spread: 2) == [0, 0, 1, 1, 1])
+        #expect(used([(1.5, 50), (0, 50), (0, 50), (0.25, 50), (1.5, 50)], spread: 2) == [0, 0, 0, 0.25, 1.25])
+        #expect(used([(1.5, 50), (0, 50), (0, 50), (1.5, 50), (1.75, 50)], spread: 2) == [0, 0, 0, 0, 0.25])
+        // Back on a server that is behind, after one low reading or two.
+        #expect(used([(3, 50), (0, 50), (2.25, 50), (3, 50)], spread: 2) == [0, 0, 0, 0])
+        #expect(used([(3, 50), (0, 50), (0, 50), (2.25, 50), (3, 50), (3.5, 50)], spread: 2) == [0, 0, 0, 0, 0, 0.5])
+    }
+
+    /// Nor is the server that is behind another week when the provider moves the end, or the meter comes back to this one.
+    @Test func aServerThatIsBehindIsInTheSameWeek() {
+        #expect(used([(60, 50), (59, 50), (59, 74), (60, 74), (61, 74)], at: [10, 11, 12, 13, 14], spread: 2) == [0, 0, 0, 0, 1])
+        #expect(used([(60, 50), (1, 218), (59, 50), (59, 50), (60, 50), (61, 50)], spread: 2) == [0, 1, nil, 0, 0, 1])
+        #expect(used([(60, 50), (3, 218), (4, 218)], at: [10, 11, 12], spread: 2) == [0, 3, 1])
+    }
+
+    /// Where servers agree, any fall read twice is a refill, however much was used before the next reading.
+    @Test func aRefillCountsInFullWhenServersAgree() {
+        #expect(used([(98, 50), (0, 50), (0, 50), (97, 50), (98, 50)]) == [0, 0, 0, 97, 1])
+        #expect(used([(5, 50), (4, 50), (4, 50), (4.5, 50)]) == [0, 0, 0, 0.5])
     }
 
     @Test func aMeterWithoutAnEndStillWorks() {

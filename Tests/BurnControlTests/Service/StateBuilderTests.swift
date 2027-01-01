@@ -491,6 +491,33 @@ struct PaceFillTests {
         #expect(state(of: builder, now: 7_300).history.hours == [4, 1])
     }
 
+    /// Two computers on one account, each reading whichever of Google's servers answers, are no work. Then 0.5 is used.
+    @Test func antigravitysServersDisagreeingIsNoWorkLiveOrAfterARestart() {
+        let high = 42.97466516494751, low = 42.00758576393127
+        let mine = [high, low, low, high, low, low, high, low, low, high, high + 0.5]
+        let theirs = [42.007586, 42.974665, 42.007586, 42.007586, 42.974665, 42.007586, 42.007586, 42.007586, 42.974665, 42.974665]
+        func quota(_ used: Double, at time: TimeInterval, isHeard: Bool) -> Quota {
+            Quota(at: at(time), group: "pro", weekPct: used, weekResetsAt: at(3 * 86_400), isHeard: isHeard)
+        }
+        func lastHour(own: ArraySlice<Double>, stored: Int) -> LastHour {
+            var builder = StateBuilder(tool: .antigravity)
+            for (index, used) in mine.enumerated() {
+                let time = Double(index) * 300
+                if index < stored {
+                    builder.take(quota(used, at: time, isHeard: false))
+                } else if own.indices.contains(index) {
+                    builder.take(poll([reading("pro", [week(used)], at: time)], active: nil, at: time), now: at(time))
+                }
+                if index < theirs.count, index < own.endIndex { builder.take(quota(theirs[index], at: time + 150, isHeard: true)) }
+            }
+            return state(of: builder, now: Double(own.endIndex - 1) * 300).lastHour
+        }
+        #expect(lastHour(own: mine[..<10], stored: 0).points < 1e-5)
+        let live = lastHour(own: mine[...], stored: 0)
+        #expect(abs(live.points - 0.5) < 1e-5)
+        #expect(lastHour(own: mine[...], stored: 10) == live)
+    }
+
     /// Claude names its week to a tenth of a percent, so an hour of a tenth or two a reading adds up, the same after a
     /// restart, and a reading a tenth low is no work.
     @Test func claudesLastHourAddsUpTenthsOfAPointAcrossARestart() {
